@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Fitness Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <h1>📋 Your Fitness Plan</h1>
+
+    <!-- Progress Section -->
+    <h2>📊 Progress</h2>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ progress }}%;">
+            {{ progress }}%
+        </div>
+    </div>
+
+    <!-- User Info -->
+    {% if user %}
+        <div class="card">🎯 Goal: {{ user.goal }}</div>
+        <div class="card">🎂 Age: {{ user.age }}</div>
+        <div class="card">⚖️ Weight: {{ user.weight }} kg</div>
+        <div class="card">📏 Height: {{ user.height }} cm</div>
+    {% else %}
+        <div class="card">Please generate your plan from home page.</div>
+    {% endif %}
+
+    <!-- BUTTONS -->
+    <div class="buttons-row">
+
+        <form method="POST" action="{{ url_for('complete') }}">
+            <button class="btn success">✅ Mark Completed</button>
+        </form>
+
+        <a href="{{ url_for('daily') }}">
+            <button class="btn primary">📅 Daily Plan</button>
+        </a>
+
+        <a href="{{ url_for('bmi') }}">
+            <button class="btn warning">⚖️ BMI</button>
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            <button class="btn info">👤 Profile</button>
+        </a>
+
+        <a href="{{ url_for('analytics') }}">
+            <button class="btn purple">📊 Analytics</button>
+        </a>
+
+        <a href="{{ url_for('tips') }}">
+            <button class="btn teal">💡 Tips</button>
+        </a>
+
+        <a href="{{ url_for('index') }}">
+            <button class="btn danger">⬅ Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

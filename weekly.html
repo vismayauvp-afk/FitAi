@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+    <h1>📅 Weekly Plan</h1>
+
+    {% for day, plan in weekly_plan.items() %}
+        <div class="card">
+            <b>{{ day }}</b><br>{{ plan }}
+        </div>
+    {% endfor %}
+
+    <a href="/plan" class="nav-btn">⬅ Back to Plan</a>
+</div>
+
+</body>
+</html>

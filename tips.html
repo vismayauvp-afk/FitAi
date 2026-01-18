@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fitness Tips</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <h1>💡 Fitness Tips</h1>
+
+    {% for tip in tips %}
+        <div class="card">{{ tip }}</div>
+    {% endfor %}
+
+    <a href="{{ url_for('plan') }}">
+        <button>⬅ Back to Plan</button>
+    </a>
+
+</div>
+
+</body>
+</html>

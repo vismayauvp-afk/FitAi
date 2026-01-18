@@ -1,0 +1,147 @@
+/* 2 WINDOW LAYOUT */
+.layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #667eea, #764ba2);
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar button {
+    margin-top: auto;
+    background: #111;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 420px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.card {
+    background: #f3f4ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+    width: 100%;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 25px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    line-height: 25px;
+    font-weight: bold;
+}
+/* DARK MODE */
+body.dark-mode {
+    background: #1f1f2e;
+    color: #fff;
+}
+
+body.dark-mode .app-container {
+    background: #2c2c3d;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #3a3a4d;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+body.dark-mode .card {
+    background: #3a3a4d;
+}
+
+/* BUTTON & CARD HOVER */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    transition: all 0.2s ease-in-out;
+}
+.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+

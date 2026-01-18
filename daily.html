@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 20px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <h1>📅 Daily Plan</h1>
+
+    <form method="POST">
+
+        <h2>🏋️ Workouts</h2>
+        {% for w in workout %}
+            <label>
+                <input type="checkbox" name="completed" value="{{ w }}" {% if w in session.get('completed_items', []) %}checked{% endif %}>
+                {{ w }}
+            </label>
+        {% endfor %}
+
+        <h2>🥗 Diet</h2>
+        {% for d in diet %}
+            <label>
+                <input type="checkbox" name="completed" value="{{ d }}" {% if d in session.get('completed_items', []) %}checked{% endif %}>
+                {{ d }}
+            </label>
+        {% endfor %}
+
+        <button type="submit">Update Progress</button>
+    </form>
+
+    <div class="progress-container">
+        <div class="progress-bar" style="width: {{ progress }}%;">{{ progress }}%</div>
+    </div>
+
+    <a href="{{ url_for('plan') }}">
+        <button>⬅ Back to Plan</button>
+    </a>
+
+</div>
+
+</body>
+</html>

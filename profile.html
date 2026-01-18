@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 20px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        input {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>👤 Your Profile</h1>
+
+    <form method="POST">
+        <input type="number" name="age" value="{{ user.age }}" placeholder="Age" required>
+        <input type="number" name="weight" value="{{ user.weight }}" placeholder="Weight (kg)" required>
+        <input type="number" name="height" value="{{ user.height }}" placeholder="Height (cm)" required>
+
+        <select name="goal" required>
+            <option value="Lose Weight" {% if user.goal=="Lose Weight" %}selected{% endif %}>Lose Weight</option>
+            <option value="Build Muscle" {% if user.goal=="Build Muscle" %}selected{% endif %}>Build Muscle</option>
+            <option value="Maintain Fitness" {% if user.goal=="Maintain Fitness" %}selected{% endif %}>Maintain Fitness</option>
+        </select>
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <h2>🏆 Overall Progress</h2>
+    <div class="progress-container">
+        <div class="progress-bar" style="width: {{ overall_progress }}%;">{{ overall_progress }}%</div>
+    </div>
+
+    <a href="{{ url_for('plan') }}">
+        <button>⬅ Back to Plan</button>
+    </a>
+</div>
+
+</body>
+</html>

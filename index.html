@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🏋️ FitAI – Personalized Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <button id="toggleTheme">🌙 Dark Mode</button>
+
+    <h1>🏋️ FitAI</h1>
+    <p style="text-align:center;">AI-powered Workout & Diet Planner</p>
+
+    <form method="POST" action="/plan">
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="number" name="weight" placeholder="Weight (kg)" required>
+        <input type="number" name="height" placeholder="Height (cm)" required>
+
+        <select name="goal" required>
+            <option value="">Select Goal</option>
+            <option value="Lose Weight">Lose Weight</option>
+            <option value="Build Muscle">Build Muscle</option>
+            <option value="Maintain Fitness">Maintain Fitness</option>
+        </select>
+
+        <button type="submit">🚀 Generate Plan</button>
+    </form>
+</div>
+
+<script>
+    const toggle = document.getElementById("toggleTheme");
+    toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+    });
+</script>
+
+</body>
+</html>
